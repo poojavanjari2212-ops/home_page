@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+    .header{
+    background:#fff;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    border-bottom:1px solid #ddd;
+}
+
+.logo{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    margin-right:15px;
+}
+
+.title h2{
+    color:#003a8c;
+    font-size:30px;
+}
+
+.title p{
+    color:#003a8c;
+    font-weight:bold;
+}
+
+nav{
+    background:#003a8c;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+nav ul li a{
+    display:block;
+    padding:15px 20px;
+    color:white;
+    text-decoration:none;
+    position:relative;
+}
+
+nav ul li a.active{
+    color:#87cefa;
+    font-weight:bold;
+}
+
+nav ul li a.active::after{
+    content:"";
+    position:absolute;
+    left:10%;
+    width:80%;
+    height:2px;
+    background:white;
+    bottom:0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+}
+
+
+/* ================= TITLE ================= */
+
+.courses-section{
+    padding:40px 20px;
+}
+
+.title-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+}
+
+.title-wrapper h1{
+    color:#062d8c;
+    font-size:48px;
+}
+
+.line{
+    width:70px;
+    height:3px;
+    background:#062d8c;
+    position:relative;
+}
+
+.line::after{
+    content:"";
+    width:10px;
+    height:10px;
+    background:#062d8c;
+    border-radius:50%;
+    position:absolute;
+    right:-3px;
+    top:-4px;
+}
+
+.subtitle{
+    text-align:center;
+    margin:15px 0 35px;
+    color:#555;
+}
+
+/* ================= CARDS ================= */
+
+.courses-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.course-card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    position:relative;
+    text-align:center;
+    transition:.4s;
+}
+
+.course-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+
+.course-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.icon-circle{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:white;
+    border:4px solid #eef2ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#062d8c;
+    font-size:22px;
+    position:absolute;
+    left:50%;
+    top:170px;
+    transform:translateX(-50%);
+}
+
+.course-card h3{
+    margin-top:45px;
+    color:#062d8c;
+    padding:0 10px;
+}
+
+.details{
+    margin:15px 0;
+}
+
+.details p{
+    margin:5px 0;
+}
+
+.course-card button{
+    background:#062d8c;
+    color:white;
+    border:none;
+    padding:10px 22px;
+    border-radius:5px;
+    margin-bottom:20px;
+    cursor:pointer;
+}
+
+.course-card button:hover{
+    background:#041f61;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#062d8c;
+    color:white;
+    margin-top:40px;
+    padding:15px;
+}
+
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.social-icons{
+    display:flex;
+    gap:12px;
+}
+
+.social-icons a{
+    width:35px;
+    height:35px;
+    background:white;
+    color:#062d8c;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .chat-btn{
+        display:none;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        left:-100%;
+        width:100%;
+        background:#062d8c;
+        flex-direction:column;
+        text-align:center;
+        gap:20px;
+        padding:20px 0;
+        transition:0.4s;
+    }
+
+    .nav-links.show{
+        left:0;
+    }
+
+    .footer-content{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+    .title-wrapper h1{
+        font-size:34px;
+    }
+}
+
+.footer-content{
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+}
+
+.title-wrapper h1{
+    font-size:34px;
+}
+
+
+/* ===== Modal CSS इथे Add कर ===== */
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-content{
+    background:#fff;
+    width:90%;
+    max-width:600px;
+    padding:25px;
+    border-radius:10px;
+    position:relative;
+}
+
+.close-btn{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:28px;
+    cursor:pointer;
+    color:red;
+}
+
+.modal-content h2{
+    color:#062d8c;
+    margin-bottom:15px;
+}
+
+.modal-content p{
+    margin:8px 0;
+    line-height:1.6;
+}
+
+</style>
+
+</style>
+</head>
+
+<body>
+    <header class="header">
+    <img src="logo.add.jfif" class="logo" alt="Logo">
+
+    <div class="title">
+        <h2>SSWPBOT</h2>
+        <p>FOR COLLEGE INFORMATION</p>
+    </div>
+</header>
+
+<nav>
+<ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="about.html">About College</a></li>
+<li><a href="courses.html" class="active">Courses</a></li>
+<li><a href="faculty.html">Faculty</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+<li><a href="Ai chatbot.html">AI Chatbot</a></li>
+</ul>
+</nav>
+
+
+
+<!-- COURSES -->
+
+<section class="courses-section">
+
+<div class="title-wrapper">
+<div class="line"></div>
+<h1>Our Courses</h1>
+<div class="line"></div>
+</div>
+
+<p class="subtitle">
+We offer a variety of diploma courses for bright future.
+</p>
+
+
+
+</div>
+
+<div class="courses-grid">
+
+    <!-- Civil -->
+    <div class="course-card">
+        <img src="civil.jpg">
+        <div class="icon-circle"><i class="fa-solid fa-building"></i></div>
+        <h3>Diploma in Civil Engineering</h3>
+        <div class="details">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Intake:</b> 30</p>
+        </div>
+       <button onclick="showCourse('civil')">
+View Details
+</button>
+    </div> 
+
+    <!-- Computer -->
+    <div class="course-card">
+        <img src="computer.jpg">
+        <div class="icon-circle"><i class="fa-solid fa-computer"></i></div>
+        <h3>Diploma in Computer Engineering (CO)</h3>
+        <div class="details">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Intake:</b> 120</p>
+        </div>
+       <button onclick="showCourse('computer')">
+View Details
+</button>
+    </div>
+
+    <!-- Electrical -->
+    <div class="course-card">
+        <img src="EE.jpg">
+        <div class="icon-circle"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Diploma in Electrical Engineering</h3>
+        <div class="details">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Intake:</b> 60</p>
+        </div>
+        <button onclick="showCourse('electrical')">View Details</button>
+    </div>
+
+    <!-- Electronics -->
+    <div class="course-card">
+        <img src="electronics.jpg">
+        <div class="icon-circle"><i class="fa-solid fa-microchip"></i></div>
+        <h3>Diploma in Electronics Engineering</h3>
+        <div class="details">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Intake:</b> 60</p>
+        </div>
+        <button onclick="showCourse('electronics')">View Details</button>
+    </div>
+
+    <!-- Information Technology -->
+    <div class="course-card">
+        <img src="inforamtion.jpg">
+        <div class="icon-circle"><i class="fa-solid fa-code"></i></div>
+        <h3>Diploma in Information Technology (IT)</h3>
+        <div class="details">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Intake:</b> 60</p>
+        </div>
+        <button onclick="showCourse('it')">View Details</button>
+    </div>
+
+    <!-- AI -->
+    <div class="course-card">
+        <img src="Ai.jpg">
+        <div class="icon-circle"><i class="fa-solid fa-brain"></i></div>
+        <h3>Diploma in Artificial Intelligence (AI)</h3>
+        <div class="details">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Intake:</b> 60</p>
+        </div>
+        <button onclick="showCourse('ai')">View Details</button>
+    </div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="footer-content">
+
+<p>
+© 2026 AI Chatbot for College Information System.
+</p>
+
+<div class="social-icons">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+</div>
+
+</div>
+</footer>
+
+<script>
+
+/* Underline Only On Click */
+
+
+const courseData = {
+
+civil:{
+title:"Diploma in Civil Engineering",
+info:`
+<p>
+Civil Engineering is a core engineering branch that deals with the planning,
+design, construction and maintenance of buildings, roads, bridges, dams and
+other infrastructure projects. Students gain practical knowledge through
+surveying, estimation, drafting and construction management activities.
+
+<br><br>
+
+<b>Key Subjects:</b> Engineering Drawing, Surveying, Building Construction,
+Structural Design, Estimation & Costing.
+
+<br><br>
+
+<b>Career Opportunities:</b> Site Engineer, Junior Engineer, CAD Designer,
+Construction Supervisor, Government Departments and Private Construction Companies.
+</p>
+`
+},
+
+computer:{
+title:"Diploma in Computer Engineering",
+info:`
+<p>
+Computer Engineering focuses on software development, programming,
+database management, networking and modern technologies. Students learn
+to develop websites, applications and software solutions.
+
+<br><br>
+
+<b>Key Subjects:</b> C Programming, Java, Python, Database Management,
+Computer Networks and Web Development.
+
+<br><br>
+
+<b>Career Opportunities:</b> Software Developer, Web Developer,
+System Administrator, Database Administrator and IT Support Engineer.
+</p>
+`
+},
+
+electrical:{
+title:"Diploma in Electrical Engineering",
+info:`
+<p>
+Electrical Engineering focuses on the generation, transmission and utilization
+of electrical energy. Students gain practical knowledge of electrical machines,
+power systems, wiring installations and industrial automation technologies.
+
+<br><br>
+
+<b>Key Subjects:</b> Electrical Machines, Power Systems, Control Systems,
+Industrial Electronics, Electrical Installation & Maintenance.
+
+<br><br>
+
+<b>Career Opportunities:</b> Electrical Engineer, Maintenance Engineer,
+Power Plant Technician, Electrical Supervisor and Government Sector Jobs.
+</p>
+`
+},
+electronics:{
+title:"Diploma in Electronics Engineering",
+info:`
+<p>
+Electronics Engineering deals with electronic circuits, communication systems,
+microprocessors and embedded technologies. Students learn to design,
+develop and troubleshoot modern electronic devices.
+
+<br><br>
+
+<b>Key Subjects:</b> Digital Electronics, Analog Electronics,
+Microprocessors, Embedded Systems, Communication Engineering.
+
+<br><br>
+
+<b>Career Opportunities:</b> Electronics Engineer, Embedded Developer,
+Communication Technician, Service Engineer and Hardware Designer.
+</p>
+`
+},
+
+it:{
+title:"Diploma in Information Technology",
+info:`
+<p>
+Information Technology focuses on software applications, networking,
+cloud computing and cybersecurity. Students develop technical skills
+required for modern IT industries and digital transformation.
+
+<br><br>
+
+<b>Key Subjects:</b> Web Technology, Computer Networks,
+Cloud Computing, Cyber Security, Database Management Systems.
+
+<br><br>
+
+<b>Career Opportunities:</b> IT Support Engineer, Network Administrator,
+Web Developer, Cloud Associate and System Administrator.
+</p>
+`
+},
+
+ai:{
+title:"Diploma in Artificial Intelligence",
+info:`
+<p>
+Artificial Intelligence is an emerging field that enables machines to
+simulate human intelligence. Students learn machine learning, deep learning,
+data analytics and AI-based application development.
+
+<br><br>
+
+<b>Key Subjects:</b> Python Programming, Machine Learning,
+Deep Learning, Data Science, Artificial Intelligence Applications.
+
+<br><br>
+
+<b>Career Opportunities:</b> AI Engineer, Machine Learning Engineer,
+Data Analyst, Data Scientist and AI Solution Developer.
+</p>
+`
+},
+
+};
+
+function showCourse(course){
+
+document.getElementById("courseTitle").innerHTML =
+courseData[course].title;
+
+document.getElementById("courseInfo").innerHTML =
+courseData[course].info;
+
+document.getElementById("courseModal").style.display="flex";
+}
+
+
+window.onclick=function(e){
+if(e.target==document.getElementById("courseModal")){
+document.getElementById("courseModal").style.display="none";
+}
+}
+
+</script>
+<!-- Course Details Modal -->
+
+<div id="courseModal" class="modal">
+    <div class="modal-content">
+       <span class="close-btn"
+onclick="document.getElementById('courseModal').style.display='none'">
+&times;
+</span>
+
+        <h2 id="courseTitle"></h2>
+
+        <div id="courseInfo"></div>
+
+    </div>
+</div>
+
+</body>
+</html>

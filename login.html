@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chatbot Login</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#00339b;
+    padding:30px;
+}
+
+.container{
+    width:1350px;
+    max-width:100%;
+    min-height:760px;
+    display:flex;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+/* LEFT PANEL */
+
+.left{
+    width:50%;
+    .left{
+    width:50%;
+    background: linear-gradient(
+        180deg,
+        #0038B8 0%,
+        #002E9D 40%,
+        #001F70 100%
+    );
+    color:#fff;
+    text-align:center;
+    padding:60px 40px;
+    position:relative;
+}
+    color:#fff;
+    text-align:center;
+    padding:60px 40px;
+    position:relative;
+}
+
+.logo{
+    width:150px;
+    margin-bottom:30px;
+}
+
+.left h1{
+    font-size:68px;
+    line-height:1.05;
+    font-weight:800;
+}
+
+.left h1 span{
+    color:#ffd400;
+}
+
+.line{
+    width:280px;
+    height:2px;
+    background:#ffd400;
+    margin:30px auto;
+    position:relative;
+}
+
+.line::after{
+    content:"";
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#ffd400;
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+.tagline{
+    font-size:28px;
+    line-height:1.4;
+    margin-top:20px;
+}
+
+.building{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    opacity:.18;
+}
+
+/* RIGHT PANEL */
+
+.right{
+    width:50%;
+    background:#fff;
+    padding:70px 55px;
+}
+
+.right h2{
+    text-align:center;
+    color:#001d70;
+    font-size:58px;
+    font-weight:800;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-top:10px;
+    margin-bottom:45px;
+}
+
+.loginwith{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.loginwith::before,
+.loginwith::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#ddd;
+}
+
+.social{
+    display:flex;
+    gap:20px;
+}
+
+.social button{
+    flex:1;
+    height:70px;
+    border:1px solid #ddd;
+    background:#fff;
+    border-radius:10px;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.social button img{
+    width:28px;
+    vertical-align:middle;
+    margin-right:10px;
+}
+
+.or{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin:35px 0;
+}
+
+.or::before,
+.or::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#ddd;
+}
+
+.input{
+    width:100%;
+    height:68px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    padding:0 20px;
+    margin-bottom:20px;
+}
+
+.input i{
+    color:#777;
+    font-size:20px;
+}
+
+.input input{
+    width:100%;
+    border:none;
+    outline:none;
+    margin-left:15px;
+    font-size:18px;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+    color:#444;
+}
+
+.options a{
+    text-decoration:none;
+    color:#003cb3;
+}
+
+.login-btn{
+    width:100%;
+    height:70px;
+    border:none;
+    border-radius:10px;
+    background:#003cb3;
+    color:#fff;
+    font-size:30px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.signup{
+    text-align:center;
+    margin-top:40px;
+    font-size:22px;
+}
+
+.signup a{
+    color:#003cb3;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* MOBILE */
+
+@media(max-width:991px){
+
+.container{
+    flex-direction:column;
+}
+
+.left,.right{
+    width:100%;
+}
+
+.left h1{
+    font-size:42px;
+}
+
+.right h2{
+    font-size:38px;
+}
+
+.social{
+    flex-direction:column;
+}
+}
+
+</style>
+
+
+</head>
+<body>
+
+<!-- NAVBAR START -->
+<nav class="navbar">
+    <div class="logo-nav">College Portal</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="about.html">About College</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="chatbot.html">AI Chatbot</a></li>
+    </ul>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+<!-- NAVBAR END -->
+
+<div class="container">
+
+<div class="container">
+
+    <div class="left">
+
+        <!-- Replace with your logo -->
+        <img src="logo.add.jfif" class="logo">
+
+        <h1>
+            AI CHATBOT <br>
+            FOR COLLEGE <br>
+            <span>INFORMATION</span>
+        </h1>
+
+        <div class="line"></div>
+
+        <div class="tagline">
+            Empowering Students,<br>
+            Building the Future
+        </div>
+
+        <!-- Replace with building image -->
+        <img src="college.jpg" class="building">
+
+    </div>
+
+    <div class="right">
+
+        <h2>Welcome Back!</h2>
+
+        <div class="subtitle">
+            Login to access AI Chatbot for College Information
+        </div>
+
+        <div class="loginwith">
+            Login with
+        </div>
+
+        <div class="social">
+            <button>
+                <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png">
+                Google
+            </button>
+
+            <button>
+                <i class="fa-brands fa-apple"></i>
+                Apple
+            </button>
+        </div>
+
+        <div class="or">OR</div>
+
+        <div class="input">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" placeholder="Enter your email address">
+        </div>
+
+        <div class="input">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Enter your password">
+            <i class="fa-regular fa-eye"></i>
+        </div>
+
+        <div class="options">
+            <label>
+                <input type="checkbox">
+                Remember me
+            </label>
+
+            <a href="#">Forgot Password?</a>
+        </div>
+
+        <a href="home.html">
+    <button class="login-btn">
+        LOGIN
+    </button>
+     </a>
+
+        <div class="signup">
+            Don't have an account?
+            <a href="#">Sign Up</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
